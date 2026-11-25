@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+[back_to_top]
+other = "ページの先頭へ"
+
+[footer_thanks]
+other = "ご訪問ありがとうございます！"
+
+[footer_copyright]
+other = "Copyright (c) {{ .Year }} {{ .SiteTitle }}. All rights reserved."
+
+[badge_default_alt]
+other = "バッジ"
+
+[toggle_theme]
+other = "テーマ切り替え"
+
+[articles_count]
+other = "{{ .Count }} 件の記事"
+
+[pagination_prev]
+other = "« 前へ"
+
+[pagination_next]
+other = "次へ »"
+
+[back_to_section]
+other = "« {{ .Section }}に戻る"
+
+[created_on]
+other = "作成日："
+
+[updated_on]
+other = "更新日："
+
+[filter_by_tags]
+other = "タグで記事を絞り込む："
+
+[tag_all]
+other = "すべて"
+
+[translations_label]
+other = "ほかの言語："
+
+[language]
+other = "言語"
+
+[language_fallback]
+other = "未翻訳のため{{ .Language }}のまま表示します"
+
+[code_open]
+other = "新しいタブで開く"
+
+[code_copy]
+other = "コピー"
+
+[code_copy_done]
+other = "コピーしました！"
+
+[copyright_label]
+other = "著作権とライセンス"
+
+[copyright_author]
+other = "著者"
+
+[copyright_published]
+other = "公開日"
+
+[copyright_license]
+other = "ライセンス"

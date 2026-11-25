@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+[back_to_top]
+other = "top"
+
+[footer_thanks]
+other = "Thanks for visiting!"
+
+[footer_copyright]
+other = "Copyright (c) {{ .Year }} {{ .SiteTitle }}. All rights reserved."
+
+[badge_default_alt]
+other = "Badge"
+
+[toggle_theme]
+other = "Toggle Theme"
+
+[articles_count]
+one = "1 Article"
+other = "{{ .Count }} Articles"
+
+[pagination_prev]
+other = "« prev"
+
+[pagination_next]
+other = "next »"
+
+[back_to_section]
+other = "« back to {{ .Section }}"
+
+[created_on]
+other = "Created on:"
+
+[updated_on]
+other = "Updated on:"
+
+[filter_by_tags]
+other = "Filter writings by tags:"
+
+[tag_all]
+other = "all"
+
+[translations_label]
+other = "Also in:"
+
+[language]
+other = "Language"
+
+[language_fallback]
+other = "Not translated yet; stays in {{ .Language }}"
+
+
+[code_open]
+other = "open in new tab"
+
+[code_copy]
+other = "copy"
+
+[code_copy_done]
+other = "copied!"
+
+[copyright_label]
+other = "Copyright and licence"
+
+[copyright_author]
+other = "Author"
+
+[copyright_published]
+other = "Published"
+
+[copyright_license]
+other = "Licence"

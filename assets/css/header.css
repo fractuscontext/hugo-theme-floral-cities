@@ -1,0 +1,130 @@
+/**
+SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+SPDX-License-Identifier: MIT
+**/
+
+/* Site header */
+
+.compact-header h1 {
+    margin: 0 0 var(--spacing-sm) 0;
+    padding: 0;
+    font-family: var(--font-primary);
+    font-size: 2em; /* site name stays larger than page titles (--font-size-h1) */
+    color: var(--color-accent);
+}
+
+.compact-header nav ul {
+    list-style: none;
+    font-family: var(--font-primary);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+}
+
+.compact-header nav ul li a {
+    font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Language dropdown (layouts/_partials/language-menu.html)
+   A Windows 95 combo box built from the same face, bevel and arrow tokens as
+   the buttons and scrollbars: sunken field + raised ▼ button, list below.
+   ========================================================================== */
+.compact-header nav ul li.lang-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.lang-toggle {
+    list-style: none; /* hide the <details> marker */
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    line-height: 1.2;
+    background-color: var(--color-bg);
+    /* Sunken field */
+    border: 2px solid;
+    border-color: var(--scrollbar-bevel-dark) var(--scrollbar-bevel-light)
+        var(--scrollbar-bevel-light) var(--scrollbar-bevel-dark);
+}
+
+.lang-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.lang-current {
+    padding: 0.15em 0.5em;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+/* Raised ▼ button, like the scrollbar end buttons */
+.lang-arrow {
+    width: 16px;
+    background: var(--scrollbar-face) var(--scrollbar-arrow-down) no-repeat center;
+    border: 2px solid;
+    border-color: var(--scrollbar-bevel-light) var(--scrollbar-bevel-dark)
+        var(--scrollbar-bevel-dark) var(--scrollbar-bevel-light);
+}
+
+/* Pressed while open */
+.lang-menu[open] .lang-arrow {
+    background-color: var(--scrollbar-face-active);
+    border-color: var(--scrollbar-bevel-dark) var(--scrollbar-bevel-light)
+        var(--scrollbar-bevel-light) var(--scrollbar-bevel-dark);
+}
+
+/* The drop-down list */
+.compact-header nav ul.lang-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    flex-direction: column;
+    gap: 0;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    font-size: var(--font-size-sm);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-text);
+    box-shadow: 2px 2px 0 var(--scrollbar-bevel-dark);
+}
+
+.compact-header nav .lang-list li {
+    margin: 0; /* drop the post-text list spacing */
+}
+
+/* Square rows: undo the nav link size */
+.compact-header nav .lang-list li > * {
+    display: block;
+    margin: 0;
+    padding: 0.15em 0.5em;
+    border-radius: 0;
+    font-size: inherit;
+    white-space: nowrap;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+/* Win95 selection highlight */
+.compact-header nav .lang-list li > a:hover,
+.compact-header nav .lang-list li > a:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    text-decoration: none;
+}
+
+.compact-header nav .lang-list .active {
+    font-weight: 700;
+}
+
+/* Not translated: links back to the original, shown dimmed */
+.compact-header nav .lang-list .lang-fallback {
+    opacity: 0.6;
+}

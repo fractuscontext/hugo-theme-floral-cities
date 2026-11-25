@@ -1,0 +1,339 @@
+/**
+SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+SPDX-License-Identifier: MIT
+**/
+
+/* ==========================================================================
+   Timeline Archive List (Grouped by Year & Month)
+
+   Every row (year header, month header, post) shares one grid:
+   [date column] [node column] [content] [tags]
+   The vertical track is drawn per row inside the node column, so it always
+   lines up with the nodes, whatever the column widths or row heights.
+   ========================================================================== */
+.timeline-container {
+    --tl-date-col: 4rem;
+    --tl-node-col: 2.5rem;
+    --tl-pad-x: 0.6rem;
+    --tl-row-h: 2.5rem;
+    --tl-line: 2px dashed var(--color-border-light);
+
+    margin: var(--spacing-block) 0;
+}
+
+.timeline-year-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Shared row grid */
+.timeline-year-header,
+.timeline-month-header,
+.timeline-post-link {
+    display: grid;
+    grid-template-columns: var(--tl-date-col) var(--tl-node-col) minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0 var(--tl-pad-x);
+}
+
+/* Node columns stretch the full row height and carry the track segment */
+.timeline-year-node,
+.timeline-month-node,
+.timeline-post-node {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timeline-month-node::before,
+.timeline-post-node::before,
+.timeline-year-node::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 1px);
+    border-left: var(--tl-line);
+    pointer-events: none;
+}
+
+/* The track starts at the year ring, not above it */
+.timeline-year-node::before {
+    top: 50%;
+}
+
+.timeline-year-node::after,
+.timeline-month-node::after,
+.timeline-post-node::after {
+    content: "";
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Year Header --- */
+.timeline-year-header {
+    height: 3.75rem;
+}
+
+.timeline-year {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-heading-dark);
+    line-height: 1;
+    text-align: right;
+}
+
+/* Year Ring (○) */
+.timeline-year-node::after {
+    width: 12px;
+    height: 12px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 3px solid var(--color-accent);
+    background-color: var(--color-bg);
+}
+
+.timeline-year-count {
+    grid-column: 3 / -1;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-meta);
+}
+
+/* --- Month Split / Sub-header --- */
+.timeline-month-header {
+    height: 2rem;
+}
+
+.timeline-month {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    text-align: right;
+}
+
+/* Month Node: diamond (◇) */
+.timeline-month-node::after {
+    width: 7px;
+    height: 7px;
+    box-sizing: border-box;
+    transform: rotate(45deg);
+    border: 1.5px solid var(--color-accent);
+    background-color: var(--color-bg);
+}
+
+/* Horizontal dashed divider after the month node */
+.timeline-month-line {
+    grid-column: 3 / -1;
+    height: 0;
+    border-top: 1px dashed var(--color-border-light);
+    opacity: 0.6;
+}
+
+/* --- Posts List --- */
+.timeline-post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.timeline-post-item {
+    margin: 0;
+}
+
+/* Full row clickable link */
+.timeline-post-link {
+    min-height: var(--tl-row-h);
+    border-radius: var(--radius-md);
+    color: var(--color-accent);
+    transition: background-color 0.15s ease;
+}
+
+.timeline-post-link,
+.timeline-post-link:is(:hover, :focus-visible) {
+    text-decoration: none !important;
+}
+
+.timeline-post-link:is(:hover, :focus-visible) {
+    background-color: var(--color-accent-wash);
+}
+
+/* Keyboard focus: a clear ring, in addition to the hover styling above */
+.timeline-post-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Tap feedback */
+.timeline-post-link:active {
+    background-color: var(--color-accent-wash);
+    filter: brightness(0.97);
+}
+
+/* Date */
+.timeline-post-date {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+    color: var(--color-meta);
+    text-align: right;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+
+.timeline-post-link:is(:hover, :focus-visible) .timeline-post-date {
+    color: var(--color-text);
+}
+
+/* Post Node: small dot, masked from the track by a background-coloured ring */
+.timeline-post-node::after {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--color-meta);
+    box-shadow: 0 0 0 4px var(--color-bg);
+    transition: height 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover: dot grows into a vertical bar | */
+.timeline-post-link:is(:hover, :focus-visible) .timeline-post-node::after {
+    height: 20px;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 4px transparent;
+}
+
+/* Title & Description */
+.timeline-post-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.45rem var(--spacing-md) 0.45rem 0;
+    transition: transform 0.2s ease;
+}
+
+.timeline-post-link:is(:hover, :focus-visible) .timeline-post-content {
+    transform: translateX(0.25rem);
+}
+
+.timeline-post-title {
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--color-text);
+    /* Wrap long titles instead of truncating them, so the full title is always readable */
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+    /* Underline marks the title apart from the TLDR text below it */
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-light);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.timeline-post-link:is(:hover, :focus-visible) .timeline-post-title {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+}
+
+.timeline-post-desc {
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    color: var(--color-meta);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    /* 2-line clamp */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Tags on right */
+.timeline-post-tags {
+    display: flex;
+    gap: 0.4rem;
+    max-width: 12rem;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-meta);
+    opacity: 0.7;
+    white-space: nowrap;
+    transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.timeline-post-link:is(:hover, :focus-visible) .timeline-post-tags {
+    color: var(--color-accent-hover);
+    opacity: 1;
+}
+
+/* Narrow and portrait (9:16-ish) screens */
+@media (max-width: 540px), (max-aspect-ratio: 3/4) {
+    .timeline-container {
+        --tl-date-col: 2.6rem;
+        --tl-node-col: 1.75rem;
+        --tl-pad-x: 0.25rem;
+    }
+
+    .timeline-year {
+        font-size: 1.125rem;
+    }
+
+    .timeline-year-count {
+        font-size: 0.75rem;
+    }
+
+    .timeline-month {
+        font-size: 0.7rem;
+    }
+
+    .timeline-post-date {
+        font-size: 0.75rem;
+    }
+
+    /* Give the text the room that the tag column used to take */
+    .timeline-post-tags {
+        display: none;
+    }
+
+    .timeline-post-content {
+        gap: 0.25rem;
+        padding: 0.5rem 0.25rem 0.5rem 0;
+    }
+
+    /* Keeps the base underline so the title still reads as a link on touch screens */
+    .timeline-post-title {
+        font-size: 0.875rem;
+    }
+
+    /* Hide the TLDR to keep rows compact */
+    .timeline-post-desc {
+        display: none;
+    }
+
+    /* No sideways nudge on touch screens, where it only shifts wrapped text */
+    .timeline-post-link:is(:hover, :focus-visible) .timeline-post-content {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-post-link,
+    .timeline-post-link *,
+    .timeline-post-node::after {
+        transition: none !important;
+    }
+
+    .timeline-post-link:is(:hover, :focus-visible) .timeline-post-content {
+        transform: none;
+    }
+}

@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+relativeURLs: false
+canonifyURLs: false
+title: "My Little Blog"
+theme: floral-cities
+
+# Multilingual: English at /, Simplified Chinese at /zh/, Japanese at /ja/.
+# Pages without a translation fall back to English (see the theme README).
+defaultContentLanguage: en
+languages:
+  en:
+    weight: 1
+    label: "English"
+    locale: "en-US"
+    menus:
+      main:
+        - {name: "Home", pageRef: "/", weight: 10}
+        - {name: "Writings", pageRef: "/writings", weight: 20}
+        - {name: "About", pageRef: "/about", weight: 30}
+  zh:
+    weight: 2
+    label: "简体中文"
+    locale: "zh-CN"
+    title: "我的小博客"
+    menus:
+      main:
+        - {name: "首页", pageRef: "/", weight: 10}
+        - {name: "文章", pageRef: "/writings", weight: 20}
+        - {name: "关于", pageRef: "/about", weight: 30}
+    params:
+      footer:
+        text: |
+          任何浏览器、任何分辨率下都能正常浏览（网景浏览器除外）
+
+          想用这个主题？请访问：
+          https://github.com/fractuscontext/hugo-theme-floral-cities
+  ja:
+    weight: 3
+    label: "日本語"
+    locale: "ja-JP"
+    title: "わたしの小さなブログ"
+    menus:
+      main:
+        - {name: "ホーム", pageRef: "/", weight: 10}
+        - {name: "日記", pageRef: "/writings", weight: 20}
+        - {name: "プロフィール", pageRef: "/about", weight: 30}
+    params:
+      footer:
+        text: |
+          ネットスケープ以外のブラウザなら、どの解像度でも見られます
+
+          このテーマを使ってみたい方はこちら：
+          https://github.com/fractuscontext/hugo-theme-floral-cities
+
+pagination:
+  pagerSize: 5
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+    parser:
+      attribute:
+        block: true # allows {lang="ja"} after a paragraph, for language-aware CJK fonts
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['\[', '\]']
+            - ['$$', '$$']
+          inline:
+            - ['\(', '\)']

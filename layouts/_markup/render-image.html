@@ -1,0 +1,48 @@
+{{- /*
+    ![alt text](file.png "Caption")
+
+    Every image gets the shared block frame (code-block.html): file name and
+    type in the header, the image, then the caption bar. Alt text stays on the
+    image for screen readers and isn't shown; the caption is the optional
+    Markdown title.
+
+    Hugo wraps images in <p> (unless the site sets
+    markup.goldmark.parser.wrapStandAloneImageWithinParagraph: false), so the
+    frame closes that paragraph and reopens it afterwards; the empty <p></p>
+    left behind is hidden by typography.css.
+*/ -}}
+{{- $src := .Destination }}
+{{- $svgPrefix := "data:image/svg+xml;base64," }}
+{{- $isBase64SVG := strings.HasPrefix $src $svgPrefix }}
+
+{{- /* The image itself */ -}}
+{{- $alt := .PlainText | htmlEscape }}
+{{- $img := "" }}
+{{- if $isBase64SVG }}
+    {{- /* Inline the SVG so it follows the page's fonts and can be opened full size */ -}}
+    {{- $img = printf `<span class="inline-svg-wrapper" role="img" aria-label="%s">%s</span>`
+        $alt (strings.TrimPrefix $svgPrefix $src | base64Decode) }}
+{{- else }}
+    {{- $img = printf `<img src="%s" alt="%s" loading="lazy">` (htmlEscape $src) $alt }}
+{{- end }}
+
+{{- /* Header: file name (not for data: URIs) and type from the extension */ -}}
+{{- $file := "" }}
+{{- $type := "svg" }}
+{{- if not (strings.HasPrefix $src "data:") }}
+    {{- $path := (urls.Parse $src).Path }}
+    {{- $file = path.Base $path }}
+    {{- $type = strings.TrimPrefix "." (path.Ext $path) | lower | default "image" }}
+{{- end }}
+{{- /* Close the <p> Hugo opened around this image; reopened below */ -}}
+{{- if not .IsBlock }}{{ "</p>" | safeHTML }}{{ end }}
+{{- /* Trimmed, so the reopened paragraph stays truly empty (p:empty) */ -}}
+{{- partial "code-block.html" (dict
+    "title" $file
+    "label" $type
+    "actions" (slice "open")
+    "class" "image-content"
+    "body" $img
+    "caption" (.Title | .Page.RenderString)
+) | strings.TrimSpace | safeHTML -}}
+{{- if not .IsBlock }}{{ "<p>" | safeHTML }}{{ end -}}

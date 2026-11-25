@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+[back_to_top]
+other = "回到顶部"
+
+[footer_thanks]
+other = "感谢来访！"
+
+[footer_copyright]
+other = "版权所有 (c) {{ .Year }} {{ .SiteTitle }}。保留所有权利。"
+
+[badge_default_alt]
+other = "徽章"
+
+[toggle_theme]
+other = "切换主题"
+
+[articles_count]
+other = "{{ .Count }} 篇文章"
+
+[pagination_prev]
+other = "« 上一页"
+
+[pagination_next]
+other = "下一页 »"
+
+[back_to_section]
+other = "« 返回{{ .Section }}"
+
+[created_on]
+other = "创建于："
+
+[updated_on]
+other = "更新于："
+
+[filter_by_tags]
+other = "按标签筛选文章："
+
+[tag_all]
+other = "全部"
+
+[translations_label]
+other = "其他语言："
+
+[language]
+other = "语言"
+
+[language_fallback]
+other = "尚未翻译；保持{{ .Language }}"
+
+[code_open]
+other = "在新标签页打开"
+
+[code_copy]
+other = "复制"
+
+[code_copy_done]
+other = "已复制！"
+
+[copyright_label]
+other = "版权与许可"
+
+[copyright_author]
+other = "作者"
+
+[copyright_published]
+other = "发布于"
+
+[copyright_license]
+other = "许可"

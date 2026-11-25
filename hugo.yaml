@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+locale: en-US
+title: Floral Cities
+
+module:
+  hugoVersion:
+    extended: false
+    min: "0.158.0" # .Language.Locale / .Language.Label
+
+menus:
+  main:
+    - name: Home
+      pageRef: /
+      weight: 10
+    - name: Writings
+      pageRef: /writings
+      weight: 20
+
+params:
+  footer:
+    separator: images/cat_separator.gif
+    text: |
+      Best viewed in any non-Netscape browser at any resolution
+
+      To use this theme, visit:
+      https://github.com/fractuscontext/hugo-theme-floral-cities
+    badges:
+      - image: "https://jigsaw.w3.org/css-validator/images/vcss"
+        alt: "Valid CSS!"
+        url: "https://jigsaw.w3.org/css-validator/check/referer"
+      - image: images/made_with_imac.gif
+        alt: "Best viewed on iMac"
+      - image: images/pride_flag.gif
+        alt: "RAINBOW FLAG"
+        url: "https://www.amnesty.org/en/what-we-do/discrimination/lgbti-rights/"
+
+  # Render ```mermaid code blocks as diagrams (loads Mermaid from jsDelivr on pages that use it)
+  mermaid:
+    enable: true

@@ -1,0 +1,33 @@
+/**
+SPDX-FileCopyrightText: 2026 Claire Tam <claire2026t@posteo.net>
+SPDX-License-Identifier: MIT
+**/
+
+/* ==========================================================================
+   5. Media, Code Blocks, Tables & Extras
+   ========================================================================== */
+/* Images, SVGs & Figures */
+img,
+video,
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Images on their own line use the block frame (code.css); see render-image.html */
+.image-content {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-sm);
+}
+
+.image-content img,
+.inline-svg-wrapper svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.inline-svg-wrapper {
+    display: block;
+    width: 100%;
+}

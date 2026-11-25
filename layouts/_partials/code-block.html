@@ -1,0 +1,42 @@
+{{- /*
+    Shared frame for code, maths, diagram and image blocks:
+    a header (file name, label, buttons), the content, and an optional caption bar.
+
+    Params (dict):
+      body     content HTML (required)
+      label    shown on the right of the header, e.g. "go", "latex (rendered)", "png"
+      title    file name, on the left (optional)
+      actions  button names in display order, e.g. (slice "copy"). Each needs a handler
+               in assets/js/main.js and i18n keys code_<name> (+ optional code_<name>_done)
+      class    extra class on .code-content (optional)
+      caption  caption HTML under the content (optional)
+
+    No tabindex on the scroll container: modern browsers make overflowing areas
+    keyboard-focusable on their own, and tabindex on a non-widget element fails
+    accessibility checkers.
+*/ -}}
+<figure class="code-wrapper">
+    <div class="code-header">
+        {{- with .title }}
+            <span class="code-file">{{ . }}</span>
+        {{- end }}
+        <span class="code-lang">{{ .label }}</span>
+        {{- range .actions }}
+            <button type="button"
+                    class="code-action"
+                    data-action="{{ . }}"
+                    data-done="{{ T (printf "code_%s_done" .) }}"
+                    hidden>{{ T (printf "code_%s" .) }}
+                {{- /* "open" leaves the page: shared external-link arrow (main.css) */ -}}
+                {{- if eq . "open" }}<span class="external-arrow" aria-hidden="true"></span>{{ end -}}
+            </button>
+        {{- end }}
+    </div>
+    <div class="code-content{{ with .class }} {{ . }}{{ end }}">
+        {{- /* Chroma adds tabindex="0" to <pre>; strip it (see note above) */ -}}
+        {{- replace .body `<pre tabindex="0"` `<pre` | safeHTML -}}
+    </div>
+    {{- with .caption }}
+        <figcaption class="code-caption">{{ . }}</figcaption>
+    {{- end }}
+</figure>
