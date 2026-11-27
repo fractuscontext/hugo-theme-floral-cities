@@ -32,10 +32,13 @@ SPDX-License-Identifier: MIT
         "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR";
     /* Only fonts that pair Latin and CJK at exact 1:2 widths keep code columns aligned */
     --font-mono-cjk: "Sarasa Mono SC", "Noto Sans Mono CJK SC";
-    --font-primary: "Comic Sans MS", "Chalkboard SE", "Comic Sans", var(--font-cjk), cursive;
+    /* casual / serif-monospace are Android's own font names (Coming Soon, Cutive Mono);
+       without them Android ends on cursive = Dancing Script, a looping script face.
+       Android can't pick CJK fonts by name, but falls back to Noto Sans CJK by lang. */
+    --font-primary: "Comic Sans MS", "Chalkboard SE", "Comic Sans", var(--font-cjk), casual, cursive;
     --font-secondary: Arial, Helvetica, var(--font-cjk), sans-serif;
     --font-mono: "MenloLGS NF", "MesloLGS NF", Menlo, Consolas, Monaco, "Courier New", var(--font-mono-cjk), var(--font-cjk), monospace;
-    --font-typewriter: "Courier New", Courier, var(--font-mono-cjk), var(--font-cjk), monospace;
+    --font-typewriter: "Courier New", Courier, var(--font-mono-cjk), var(--font-cjk), serif-monospace, monospace;
     --font-serif: "Times New Roman", Times, serif;
     /* Type scale: every font size in posts uses one of these steps */
     --font-size-xs: 0.75rem;   /* post meta, code block header */

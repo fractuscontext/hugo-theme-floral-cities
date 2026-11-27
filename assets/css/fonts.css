@@ -14,10 +14,10 @@ SPDX-License-Identifier: MIT
 /* Custom properties resolve where they're declared, so the font stacks must be
    re-declared on the element whose --font-cjk changed. Children inherit the result. */
 [lang]:not(code, pre, kbd, samp) {
-    --font-primary: "Comic Sans MS", "Chalkboard SE", "Comic Sans", var(--font-cjk), cursive;
+    --font-primary: "Comic Sans MS", "Chalkboard SE", "Comic Sans", var(--font-cjk), casual, cursive;
     --font-secondary: Arial, Helvetica, var(--font-cjk), sans-serif;
     --font-mono: "MenloLGS NF", "MesloLGS NF", Menlo, Consolas, Monaco, "Courier New", var(--font-mono-cjk), var(--font-cjk), monospace;
-    --font-typewriter: "Courier New", Courier, var(--font-mono-cjk), var(--font-cjk), monospace;
+    --font-typewriter: "Courier New", Courier, var(--font-mono-cjk), var(--font-cjk), serif-monospace, monospace;
     font-family: var(--font-primary);
 }
 
