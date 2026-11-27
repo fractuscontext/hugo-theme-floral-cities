@@ -14,7 +14,7 @@ draft = false
 
 ### 更新履歴
 
-<ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+<ul>
 <li>📖 <strong><a href="./writings/kong-yiji/">孔乙己</a></strong> - 魯迅の短編をのせました。うだつの上がらない読書人のお話です。中国語の原文と、英語・日本語の訳があります。</li>
 <li>🐈 <strong><a href="./writings/wagahai-wa-neko-de-aru/">吾輩は猫である</a></strong> - 「名前はまだ無い」でおなじみ、漱石の猫の冒頭部分です。</li>
 <li>🧪 <strong><a href="../writings/comprehensive-test/" hreflang="en-US">Comprehensive Test</a></strong> - テーマの表示テスト用ページ。いろんな要素をとにかく詰めこんでいます（英語のみ）。</li>
@@ -22,7 +22,7 @@ draft = false
 
 ### メニュー
 
-<ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+<ul>
 <li>📝 <strong><a href="./writings/">日記</a></strong> - 日々のことや読書メモ。新しいものから並んでいます。</li>
 <li>🏷️ <strong><a href="./tags/">タグ一覧</a></strong> - 気になる話題から記事を探せます。</li>
 <li>💌 <strong><a href="./about/">プロフィール</a></strong> - 管理人のこと。</li>

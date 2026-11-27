@@ -14,7 +14,7 @@ draft = false
 
 ### 最近更新
 
-<ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+<ul>
 <li>📖 <strong><a href="./writings/kong-yiji/">孔乙己</a></strong> - 鲁迅 1919 年的短篇小说，写一个落魄的读书人。中文原文，另附英文和日文译文。</li>
 <li>🐈 <strong><a href="./writings/wagahai-wa-neko-de-aru/">我是猫</a></strong> - 夏目漱石长篇小说的开篇，由一只至今还没有名字的猫来讲述。</li>
 <li>🧪 <strong><a href="../writings/comprehensive-test/" hreflang="en-US">Comprehensive Test</a></strong> - 本主题能渲染的所有元素，都在这一篇里（英文）。</li>
@@ -22,7 +22,7 @@ draft = false
 
 ### 主目录
 
-<ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+<ul>
 <li>📝 <strong><a href="./writings/">文章</a></strong> - 我的日记和读书笔记，最新的在最前面。</li>
 <li>🏷️ <strong><a href="./tags/">标签索引</a></strong> - 按主题浏览存档。</li>
 <li>💌 <strong><a href="./about/">关于</a></strong> - 这里的主人是谁。</li>

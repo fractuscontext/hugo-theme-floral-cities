@@ -14,7 +14,7 @@ This is a homepage the old-fashioned way: a web diary, a reading corner and an a
 
 ### What's New
 
-<ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+<ul>
 <li>📖 <strong><a href="./writings/kong-yiji/">Kong Yiji</a></strong> - Lu Xun's 1919 short story about a down-and-out scholar, in the original Chinese with English and Japanese translations.</li>
 <li>🐈 <strong><a href="./writings/wagahai-wa-neko-de-aru/">I Am a Cat</a></strong> - The opening pages of Sōseki's novel, told by a cat who still has no name.</li>
 <li>🧪 <strong><a href="./writings/comprehensive-test/">Comprehensive Test</a></strong> - Every element this theme can render, all in one post.</li>
@@ -22,7 +22,7 @@ This is a homepage the old-fashioned way: a web diary, a reading corner and an a
 
 ### Main Directory
 
-<ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+<ul>
 <li>📝 <strong><a href="./writings/">Writings</a></strong> - My diary and reading notes, newest first.</li>
 <li>🏷️ <strong><a href="./tags/">Tag Index</a></strong> - Browse the archives by topic.</li>
 <li>💌 <strong><a href="./about/">About</a></strong> - Who runs this place.</li>

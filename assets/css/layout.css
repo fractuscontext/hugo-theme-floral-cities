@@ -55,6 +55,14 @@ body {
     max-width: 600px;
 }
 
+/* The homepage is centred, so bullets would sit far from their lines:
+   lists drop the marker and indent and read as centred rows instead */
+.home-content :is(ul, ol) {
+    list-style: none;
+    padding-left: 0;
+    line-height: 1.8;
+}
+
 
 /* Crossfade between pages instead of a hard white flash */
 @view-transition {
