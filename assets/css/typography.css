@@ -31,13 +31,23 @@ ol {
 }
 
 li {
-    margin-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+/* Bullet lists use a terminal-style "> " marker in the accent colour.
+   Component lists (nav, tags, timeline, homepage) turn markers off themselves. */
+ul {
+    list-style-type: "> ";
+}
+
+ul > li::marker {
+    color: var(--color-accent);
 }
 
 /* Nested lists fix (prevents double-margins) */
 li>ul,
 li>ol {
-    margin-top: var(--spacing-sm);
+    margin-top: var(--spacing-xs);
     margin-bottom: 0;
     padding-left: var(--list-indent);
 }
