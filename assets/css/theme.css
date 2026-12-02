@@ -116,6 +116,14 @@ SPDX-License-Identifier: MIT
     }
 }
 
+/* Pink text selection instead of the browser's default blue.
+   Body text on border-light passes WCAG AA in both modes
+   (about 6.4:1 light, 4.9:1 dark), and light-dark() follows the toggle. */
+::selection {
+    background-color: var(--color-border-light);
+    color: var(--color-text);
+}
+
 /* ==========================================================================
    Dark Mode Switching (No-JS / Checkbox Powered)
    Dark = dark system theme unless toggled, or light system theme when toggled.
