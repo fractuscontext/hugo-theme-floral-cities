@@ -1,22 +1,20 @@
 {{ define "main" }}
     <h2 class="post-title">{{ .Title }}</h2>
 
-    {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-    {{ $dateHuman := .Date | time.Format ":date_long" }}
-
-    <!-- Move Meta directly under the title -->
-    <p class="post-meta">
-        <span class="meta-block">
-            {{ i18n "created_on" }}
-            <time datetime="{{ .Date.Format " 2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-        </span>
-        <span class="meta-divider">・</span>
-        <span class="meta-block">
-            {{ i18n "updated_on" }}
-            <time datetime="{{ .Lastmod.UTC.Format " 2006-01-02" }}">{{ .Lastmod.UTC | time.Format ":date_long"
-                }}</time>
-        </span>
-    </p>
+    <!-- Meta directly under the title; hidden with `hideDate: true` or when the page has no date -->
+    {{- if not (or .Params.hideDate .Date.IsZero) }}
+        <p class="post-meta">
+            <span class="meta-block">
+                {{ i18n "created_on" }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+            </span>
+            <span class="meta-divider">・</span>
+            <span class="meta-block">
+                {{ i18n "updated_on" }}
+                <time datetime="{{ .Lastmod.UTC.Format "2006-01-02" }}">{{ .Lastmod.UTC | time.Format ":date_long" }}</time>
+            </span>
+        </p>
+    {{- end }}
 
     {{- partial "translations.html" . }}
 

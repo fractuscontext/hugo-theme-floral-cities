@@ -71,10 +71,12 @@
                 </dd>
             </div>
         {{- end }}
-        <div>
-            <dt>{{ i18n "copyright_published" }}</dt>
-            <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
-        </div>
+        {{- if not (or .Params.hideDate .Date.IsZero) }}
+            <div>
+                <dt>{{ i18n "copyright_published" }}</dt>
+                <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
+            </div>
+        {{- end }}
         {{- with $licenseName }}
             <div>
                 <dt>{{ i18n "copyright_license" }}</dt>

@@ -130,6 +130,7 @@ title: "My Post"
 description: "Shown under the title, in Writings, and in link previews"
 date: 2026-11-25
 lastmod: 2026-11-26          # "Updated on" date
+hideDate: true               # hide the dates under the title and in the licence card
 tags: [hugo, retro]
 
 # Licence card (falls back to params.author / params.license in hugo.yaml)

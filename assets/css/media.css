@@ -27,6 +27,15 @@ svg {
     margin: 0 auto;
 }
 
+/* Cap framed images so a large source doesn't swallow the whole column or
+   screen; small images keep their natural size, and the frame's "open"
+   action still shows the full-resolution file. */
+.image-content img {
+    width: auto;
+    max-width: min(100%, 32rem);
+    max-height: 60vh;
+}
+
 .inline-svg-wrapper {
     display: block;
     width: 100%;
